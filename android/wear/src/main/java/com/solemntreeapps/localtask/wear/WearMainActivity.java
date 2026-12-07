@@ -7,6 +7,7 @@ import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.*;
+import androidx.core.content.ContextCompat;
 import com.google.android.gms.tasks.Tasks;
 import com.google.android.gms.wearable.*;
 import org.json.*;
@@ -58,7 +59,7 @@ public final class WearMainActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
-        registerReceiver(receiver, new IntentFilter(WearDataService.ACTION_RESPONSE));
+        ContextCompat.registerReceiver(this, receiver, new IntentFilter(WearDataService.ACTION_RESPONSE), ContextCompat.RECEIVER_NOT_EXPORTED);
     }
     @Override protected void onPause() {
         try { unregisterReceiver(receiver); } catch (Exception ignored) {}
