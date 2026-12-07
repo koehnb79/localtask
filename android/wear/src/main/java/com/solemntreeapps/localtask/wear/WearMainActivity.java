@@ -18,7 +18,8 @@ import java.util.concurrent.TimeUnit;
 public final class WearMainActivity extends Activity {
     private LinearLayout root;
     private TextView status;
-    private String selectedId;\n    private String pendingRequestId;
+    private String selectedId;
+    private String pendingRequestId;
     private final BroadcastReceiver receiver = new BroadcastReceiver() {
         @Override public void onReceive(Context context, Intent intent) {
             String payload = intent.getStringExtra(WearDataService.EXTRA_PAYLOAD);
