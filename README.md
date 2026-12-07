@@ -343,7 +343,7 @@ Before using unattended shutdown, verify on your phone: Tasker status with Local
 
 ## Wear OS companion (preview)
 
-The Android project now includes a separate Wear OS application in `android/wear`. The watch communicates with the paired phone through the Google Play Services Wearable Data Layer. The phone loads its existing encrypted saved-computer profiles and makes the same certificate-pinned, authenticated HTTPS requests used by the phone UI. The watch never receives or stores an agent token or certificate fingerprint.
+The Android project includes a separate Wear OS application in `android/wear`. The watch communicates with the paired phone through the Google Play Services Wearable Data Layer. The phone loads its existing encrypted saved-computer profiles and makes the same certificate-pinned, authenticated HTTPS requests used by the phone UI. The watch never receives or stores an agent token or certificate fingerprint.
 
 ### Current watch features
 
@@ -352,8 +352,13 @@ The Android project now includes a separate Wear OS application in `android/wear
 - View system CPU and memory utilization when the agent has metrics enabled.
 - Browse the first 15 processes with PID, CPU and resident memory.
 - Refresh status and process information on demand.
+- Prepare and confirm a shutdown for the selected computer.
+- High-contrast dark UI with blue controls and a distinct red shutdown button.
 
-**This first Wear OS preview is read-only.** Process termination, shutdown/restart, background monitoring, notifications, watch-side pairing and offline caching are intentionally not exposed. The phone-side bridge rejects every action other than listing computers, viewing an overview and listing processes. The existing phone and desktop security boundaries remain in place.
+Shutdown uses the existing agent's two-step, expiring confirmation API. The watch displays the computer name, target and warning before asking for a final confirmation. The phone keeps the long-term credentials and sends the one-use confirmation ticket to the same saved computer only after the user confirms. The existing agent supports native shutdown requests on Linux, macOS and Windows, subject to each operating system's local permissions, session requirements and prompts. Save work first: shutdown affects the entire computer and other signed-in users. A successful response means the operating system accepted the request, not that shutdown completed. The watch never automatically retries an uncertain request.
+
+The watch remains read-only for process management; process termination, restart, background monitoring, notifications, watch-side pairing and offline caching are not exposed. Keep all desktop agents updated to a release that supports the existing computer-actions API.
+
 
 ### Build
 
