@@ -74,8 +74,8 @@ public final class WearBridgeService extends WearableListenerService {
                             if (samples != null && samples.length() > 0) sample = samples.optJSONObject(samples.length()-1);
                         }
                         if (sample != null) {
-                            computer.put("cpu", String.format(java.util.Locale.ROOT, "%.0f%%", sample.optDouble("cpu_percent", sample.optDouble("cpu", Double.NaN))));
-                            computer.put("memory", String.format(java.util.Locale.ROOT, "%.0f%%", sample.optDouble("memory_percent", sample.optDouble("memory", Double.NaN))));
+                            computer.put("cpu", String.format(java.util.Locale.ROOT, "%.0f%%", sample.optDouble("cpu", Double.NaN)));
+                            computer.put("memory", String.format(java.util.Locale.ROOT, "%.0f%%", (sample.optDouble("memory_total", 0) > 0 ? 100d * sample.optDouble("memory_used", 0) / sample.optDouble("memory_total", 1) : Double.NaN)));
                         }
                     } catch (Exception ignored) { }
                     response.put("computer", computer);
