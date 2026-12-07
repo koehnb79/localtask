@@ -58,7 +58,7 @@ public final class WearMainActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
-        registerReceiver(receiver, new IntentFilter(WearDataService.ACTION_RESPONSE), RECEIVER_NOT_EXPORTED);
+        registerReceiver(receiver, new IntentFilter(WearDataService.ACTION_RESPONSE));
     }
     @Override protected void onPause() {
         try { unregisterReceiver(receiver); } catch (Exception ignored) {}
