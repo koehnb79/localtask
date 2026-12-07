@@ -43,9 +43,9 @@ public final class WearMainActivity extends Activity {
         setContentView(scroll);
         TextView title = text("LocalTask", 22, true);
         root.addView(title);
-        status = text("Connecting to phone…", 12, false);
+        status = text("Your phone shares saved computers automatically.\nTap sync to refresh.", 12, false);
         root.addView(status);
-        addButton("Find my computers", () -> send("computers", null));
+        addButton("Sync computers from phone", () -> send("computers", null));
         addButton("Refresh selected computer", () -> {
             if (selectedId == null) send("computers", null);
             else send("overview", selectedId);
