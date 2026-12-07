@@ -18,6 +18,7 @@ public final class WearBridgeService extends WearableListenerService {
             super.onMessageReceived(event);
             return;
         }
+        if (event.getData().length > 4096) return;
         final String nodeId = event.getSourceNodeId();
         final String raw = new String(event.getData(), java.nio.charset.StandardCharsets.UTF_8);
         worker.execute(() -> handle(nodeId, raw));
@@ -74,8 +75,11 @@ public final class WearBridgeService extends WearableListenerService {
                             if (samples != null && samples.length() > 0) sample = samples.optJSONObject(samples.length()-1);
                         }
                         if (sample != null) {
-                            computer.put("cpu", String.format(java.util.Locale.ROOT, "%.0f%%", sample.optDouble("cpu", Double.NaN)));
-                            computer.put("memory", String.format(java.util.Locale.ROOT, "%.0f%%", (sample.optDouble("memory_total", 0) > 0 ? 100d * sample.optDouble("memory_used", 0) / sample.optDouble("memory_total", 1) : Double.NaN)));
+                            double cpu = sample.isNull("cpu") ? Double.NaN : sample.optDouble("cpu", Double.NaN);
+                            double total = sample.optDouble("memory_total", 0);
+                            double used = sample.optDouble("memory_used", 0);
+                            computer.put("cpu", Double.isNaN(cpu) ? "—" : String.format(java.util.Locale.ROOT, "%.0f%%", cpu));
+                            computer.put("memory", total > 0 ? String.format(java.util.Locale.ROOT, "%.0f%%", 100d * used / total) : "—");
                         }
                     } catch (Exception ignored) { }
                     response.put("computer", computer);
