@@ -124,7 +124,7 @@ public final class WearMainActivity extends Activity {
             String action = response.optString("action");
             if ("computers".equals(action)) {
                 JSONArray computers = response.optJSONArray("computers");
-                root.removeViews(4, Math.max(0, root.getChildCount() - 4));
+                root.removeViews(5, Math.max(0, root.getChildCount() - 5));
                 status.setText(computers == null || computers.length() == 0
                     ? "No saved computers on phone" : "Choose a computer");
                 if (computers == null) return;
@@ -150,7 +150,7 @@ public final class WearMainActivity extends Activity {
                 JSONArray rows = response.optJSONArray("processes");
                 status.setText(rows == null ? "No process data" : rows.length() + " processes");
                 if (rows != null) {
-                    int start = Math.min(4, root.getChildCount());
+                    int start = Math.min(5, root.getChildCount());
                     root.removeViews(start, root.getChildCount() - start);
                     for (int i = 0; i < Math.min(rows.length(), 15); i++) {
                         JSONObject p = rows.getJSONObject(i);
