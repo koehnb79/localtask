@@ -18,7 +18,7 @@ import java.util.concurrent.TimeUnit;
 public final class WearMainActivity extends Activity {
     private LinearLayout root;
     private TextView status;
-    private String selectedId;
+    private String selectedId;\n    private String pendingRequestId;
     private final BroadcastReceiver receiver = new BroadcastReceiver() {
         @Override public void onReceive(Context context, Intent intent) {
             String payload = intent.getStringExtra(WearDataService.EXTRA_PAYLOAD);
@@ -84,7 +84,7 @@ public final class WearMainActivity extends Activity {
     private void send(String action, String computerId) {
         status.setText("Contacting phone…");
         JSONObject request = new JSONObject();
-        String requestId = UUID.randomUUID().toString();
+        String requestId = UUID.randomUUID().toString();\n        pendingRequestId = requestId;
         try {
             request.put("requestId", requestId);
             request.put("action", action);
