@@ -3,7 +3,7 @@ android {
     namespace 'com.solemntreeapps.localtask.wear'
     compileSdk 35
     defaultConfig {
-        applicationId 'com.solemntreeapps.localtask.wear'
+        applicationId 'com.solemntreeapps.localtask'
         minSdk 30
         targetSdk 35
         versionCode 1
