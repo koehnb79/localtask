@@ -339,3 +339,33 @@ Development checks: **81 Python tests passed, 1 existing live-process namespace 
 The JVM checks cover authorization binding, opt-in, revoked/edited profiles, forged capabilities and QR exclusion in addition to transport and QR regressions. Python tests cover metric deltas, counter resets, bounded history, endpoint authentication and sampler shutdown. Android instrumentation checks include Tasker callback targeting, but require a device to run.
 
 Before using unattended shutdown, verify on your phone: Tasker status with LocalTask closed, sleeping/offline agents, wrong token/pin, grant revocation, profile edits, Android background restrictions, and a deliberate shutdown after saving work. Confirm Dashboard charts and rotation/background/foreground behavior on your Android version. No physical shutdown was performed during development.
+
+
+## Wear OS companion (preview)
+
+The Android project now includes a separate Wear OS application in `android/wear`. The watch communicates with the paired phone through the Google Play Services Wearable Data Layer. The phone loads its existing encrypted saved-computer profiles and makes the same certificate-pinned, authenticated HTTPS requests used by the phone UI. The watch never receives or stores an agent token or certificate fingerprint.
+
+### Current watch features
+
+- List computers already saved in LocalTask on the phone.
+- Select a computer and check authenticated agent reachability.
+- View system CPU and memory utilization when the agent has metrics enabled.
+- Browse the first 15 processes with PID, CPU and resident memory.
+- Refresh status and process information on demand.
+
+**This first Wear OS preview is read-only.** Process termination, shutdown/restart, background monitoring, notifications, watch-side pairing and offline caching are intentionally not exposed. The phone-side bridge rejects every action other than listing computers, viewing an overview and listing processes. The existing phone and desktop security boundaries remain in place.
+
+### Build
+
+From the repository root, with Android SDK and the configured Java 17 / Android Gradle Plugin toolchain:
+
+```sh
+cd android
+./gradlew :app:assembleDebug :wear:assembleDebug
+```
+
+Install the updated phone APK and the Wear OS debug APK on their respective devices using the same development signing setup. Pair the watch with the phone and ensure Google Play Services is available on both. Launch LocalTask on the phone once, then open LocalTask on the watch. Saved computers must already exist in the phone app and their desktop agents must be reachable over the phone's network.
+
+### Validation status
+
+This is an initial source implementation, not a verified release. No Gradle build, emulator run, physical watch installation, Data Layer pairing test or phone-to-agent end-to-end test has yet been completed. Validate on a Wear OS emulator and a physical watch before relying on it. The watch UI is intentionally small and uses framework widgets; visual refinement and round-screen/rotary testing remain outstanding.
