@@ -85,7 +85,8 @@ public final class WearMainActivity extends Activity {
     private void send(String action, String computerId) {
         status.setText("Contacting phone…");
         JSONObject request = new JSONObject();
-        String requestId = UUID.randomUUID().toString();\n        pendingRequestId = requestId;
+        String requestId = UUID.randomUUID().toString();
+        pendingRequestId = requestId;
         try {
             request.put("requestId", requestId);
             request.put("action", action);
@@ -118,6 +119,7 @@ public final class WearMainActivity extends Activity {
     private void renderResponse(String raw) {
         try {
             JSONObject response = new JSONObject(raw);
+            if (!response.optString("requestId").equals(pendingRequestId)) return;
             if (!response.optBoolean("ok")) {
                 status.setText(response.optString("error", "Request failed"));
                 return;
