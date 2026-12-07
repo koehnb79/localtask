@@ -170,6 +170,8 @@ public final class WearMainActivity extends Activity {
             String action = response.optString("action");
             if ("computers".equals(action)) {
                 JSONArray computers = response.optJSONArray("computers");
+                selectedId = null;
+                shutdownButton.setEnabled(false);
                 removeDynamicViews();
                 status.setText(computers == null || computers.length() == 0
                     ? "No saved computers on phone" : "Choose a computer");
